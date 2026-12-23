@@ -2,3 +2,4 @@
 __pycache__/
 *.mid
 .DS_Store
+*.log
