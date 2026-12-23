@@ -44,7 +44,7 @@ Costs count every generation. Each infill round asks the library for one attempt
 - **Retry** works best but throws away the whole piece each time, including bars that were fine. 7 of 60 pieces never met the request within 5 tries.
 - **The hard cap** hardly helps. Most misses are too few voices, and a cap can only remove notes. It also limits notes that start at the same moment, while the polyphony attribute counts notes that sound at the same moment, so long notes that overlap still raise the count. In two pieces that met the request without it (5 voices, seeds 14 and 24), the cap made them miss.
 - **Bar infilling** keeps the bars that already meet the request, which matters in an interactive tool where the composer wants to keep what they like. It meets the request less often than retry. One likely reason: in infill mode the request is given to the model in the prompt, not enforced as a constraint, and the library warns that the requested level is outside the range it expects given the fixed bars.
-- Regenerating bars can also hurt the bars around them. In 3 of 60 pieces the 85th percentile rose by 3 or more voices (at 6 voices, seed 4, from 11 to 19).
+- Regenerating can also overshoot. In 3 of 60 pieces the whole-piece 85th percentile rose by 3 or more voices (at 6 voices, seed 4, from 11 to 19). Only whole-piece percentiles are stored, so this does not show which bars rose; the kept bars are not regenerated, so the regenerated ones are the likely cause.
 - Retry and infill both stop when the measured count matches the request, so their success rates show how often selection finds a match. They do not mean the model itself got better, and a selected piece can still sound uneven.
 - The fixes did not make the music clearly poorer: the median number of distinct pitches per piece stayed between 16 and 20 for all four methods (`results/step4.csv`).
 
@@ -56,7 +56,7 @@ Costs count every generation. Each infill round asks the library for one attempt
 | `yellow_medium` | track-level | 107 of 120 (89%) | 35 of 60 (58%) | 4.9 |
 | `prism_medium` | bar-level | 104 of 120 (87%) | 39 of 60 (65%) | 5.9 |
 
-All three models meet 1 to 4 voices about equally often. At 5 and 6 voices the medium model does much better than the small one, and the model with per-bar controls does a little better again. Even so, all three miss far more often at 5 and 6 voices than at 1 to 4. For `prism_medium` the request is set on every bar (`bar_min_polyphony` and `bar_max_polyphony`), and "met" is still scored on the whole piece, as for the other two.
+All three models meet 1 to 4 voices about equally often. At 5 and 6 voices the medium model does much better than the small one, and the model with per-bar controls does a little better again. The two medium models differ in more than the controls (a different checkpoint, and the request set on every bar), and 30 pieces per level cannot rank results this close, so this does not show that per-bar encoding is the cause. Even so, all three miss far more often at 5 and 6 voices than at 1 to 4. For `prism_medium` the request is set on every bar (`bar_min_polyphony` and `bar_max_polyphony`), and "met" is still scored on the whole piece, as for the other two.
 
 ## Limitations
 
