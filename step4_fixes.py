@@ -6,7 +6,8 @@ min_polyphony and max_polyphony both equal the target, as in step 3):
   retry  : try again with a new seed until it passes, up to 5 tries.
   cap    : one try with polyphony_hard_limit = target (a hard cap on notes starting together).
   infill : one try, then find the bars whose own polyphony is wrong and regenerate only
-           those bars (bar infilling), up to 3 rounds.
+           those bars (bar infilling), up to 3 rounds, one attempt per round.
+Cost is counted in 8-bar generations: retry adds 1 per try, infill adds (bars regenerated) / 8.
 We also record notes and distinct pitches, to see whether a fix makes the music poorer.
 
 Run:  .venv/bin/python step4_fixes.py --seeds 30
@@ -43,7 +44,7 @@ def run(score, bars, k, seed, autoregressive, cap=0):
     req = GenerationRequest(
         tracks=[TrackPrompt(id=0, bars=bars, autoregressive=autoregressive, attributes=attrs(k))],
         config=InferenceConfig(model_dim=8, mask_mode="attention", temperature=1.0, seed=seed,
-                               max_attempts=1 if autoregressive else 3, polyphony_hard_limit=cap),
+                               max_attempts=1, polyphony_hard_limit=cap),
     )
     return engine.session(score, req).run()
 
@@ -98,7 +99,7 @@ for k in TARGETS:
             try:
                 s = run(s, bad, k, 2000 + seed * 10 + rounds, False)
             except RuntimeError:
-                pass  # the model kept the same notes three times; count the round and go on
+                pass  # the attempt was rejected (for example, no change); it still counts as work
             rounds += 1
             regenerated += len(bad)
         rows.append({"method": "infill", "target": k, "seed": seed, "passed": passes(s, k),

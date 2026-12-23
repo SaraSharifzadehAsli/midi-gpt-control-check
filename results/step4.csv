@@ -2,7 +2,7 @@ method,target,seed,passed,cost,notes,pitches,got_min,got_max
 base,5,0,False,1,57,11,1,5
 retry,5,0,True,2,181,26,5,5
 cap,5,0,False,1,57,11,1,5
-infill,5,0,False,2.875,63,12,4,8
+infill,5,0,False,2.875,60,11,4,8
 base,5,1,True,1,40,13,5,5
 retry,5,1,True,1,40,13,5,5
 cap,5,1,True,1,40,13,5,5
@@ -42,7 +42,7 @@ infill,5,9,True,1.0,163,16,5,5
 base,5,10,False,1,72,8,3,5
 retry,5,10,True,3,40,17,5,5
 cap,5,10,False,1,72,8,3,5
-infill,5,10,True,2.0,80,10,5,5
+infill,5,10,False,2.5,72,8,3,5
 base,5,11,False,1,31,15,5,6
 retry,5,11,True,3,170,28,5,5
 cap,5,11,False,1,31,15,5,6
@@ -62,7 +62,7 @@ infill,5,14,True,1.0,247,23,5,5
 base,5,15,False,1,47,12,5,6
 retry,5,15,True,2,320,12,5,5
 cap,5,15,True,1,42,15,5,5
-infill,5,15,False,2.625,72,14,5,8
+infill,5,15,False,2.875,47,12,5,6
 base,5,16,False,1,110,30,4,5
 retry,5,16,True,3,52,18,5,5
 cap,5,16,False,1,110,30,4,5
@@ -74,7 +74,7 @@ infill,5,17,False,4.0,40,5,4,5
 base,5,18,False,1,140,27,4,5
 retry,5,18,True,2,114,13,5,5
 cap,5,18,False,1,140,27,4,5
-infill,5,18,False,3.0,174,27,4,5
+infill,5,18,False,3.25,176,26,4,6
 base,5,19,True,1,27,15,5,5
 retry,5,19,True,1,27,15,5,5
 cap,5,19,True,1,27,15,5,5
@@ -82,7 +82,7 @@ infill,5,19,True,1.0,27,15,5,5
 base,5,20,False,1,117,29,3,8
 retry,5,20,False,5,94,12,4,5
 cap,5,20,False,1,98,30,3,7
-infill,5,20,False,4.0,142,19,6,7
+infill,5,20,False,4.0,127,15,6,7
 base,5,21,False,1,72,18,4,5
 retry,5,21,True,4,49,20,5,5
 cap,5,21,False,1,72,18,4,5
@@ -106,7 +106,7 @@ infill,5,25,True,2.5,86,19,5,5
 base,5,26,False,1,136,19,4,6
 retry,5,26,True,2,86,24,5,5
 cap,5,26,False,1,126,26,4,5
-infill,5,26,True,2.25,142,15,5,5
+infill,5,26,False,2.25,130,16,4,5
 base,5,27,False,1,196,24,4,5
 retry,5,27,True,2,116,32,5,5
 cap,5,27,False,1,196,24,4,5
@@ -122,7 +122,7 @@ infill,5,29,False,3.375,78,14,4,5
 base,6,0,False,1,63,19,3,7
 retry,6,0,False,5,139,18,4,6
 cap,6,0,False,1,63,19,3,7
-infill,6,0,False,3.25,58,21,4,6
+infill,6,0,False,4.0,48,12,3,6
 base,6,1,True,1,48,10,6,6
 retry,6,1,True,1,48,10,6,6
 cap,6,1,True,1,48,10,6,6
@@ -214,7 +214,7 @@ infill,6,22,False,2.5,82,29,5,6
 base,6,23,False,1,174,13,5,6
 retry,6,23,True,3,54,14,6,6
 cap,6,23,False,1,174,13,5,6
-infill,6,23,True,2.125,172,17,6,6
+infill,6,23,False,2.25,186,17,6,7
 base,6,24,False,1,270,13,6,7
 retry,6,24,False,5,61,22,1,6
 cap,6,24,True,1,252,20,6,6
@@ -226,7 +226,7 @@ infill,6,25,True,1.25,61,20,6,6
 base,6,26,False,1,186,16,5,6
 retry,6,26,True,3,64,14,6,6
 cap,6,26,False,1,186,16,5,6
-infill,6,26,False,2.625,174,15,5,6
+infill,6,26,False,2.625,168,13,4,6
 base,6,27,False,1,237,40,3,6
 retry,6,27,True,5,384,14,6,6
 cap,6,27,False,1,241,39,3,6
